@@ -38,28 +38,29 @@ export const projects = [
 ]
 
 export const skills = {
-  Frontend: ["React.js", "TypeScript", "Tailwind CSS", "Vite", "SCSS", "Framer Motion"],
-  Backend: ["Node.js", "Express.js", "Flask", "REST APIs", "JWT Auth"],
-  Database: ["MongoDB", "MySQL", "Supabase"],
-  "AI / ML": ["TensorFlow", "OpenAI GPT", "Gemini API", "NLP", "Prompt Engineering"],
-  Tools: ["Git", "GitHub", "Postman", "VS Code", "Vercel", "Docker"],
+  Languages: ["Python", "JavaScript (ES6+)", "TypeScript", "C++", "Java", "SQL"],
+  Frontend: ["React.js", "React Native", "Tailwind CSS", "Vite", "SCSS", "Framer Motion", "React Bootstrap", "HTML5", "CSS3", "Recharts", "React Router"],
+  "Backend & Database": ["Node.js", "Express.js", "Flask", "REST APIs", "JWT Auth", "Axios", "Middleware", "RBAC", "MongoDB Atlas", "MySQL", "Supabase"],
+  "AI / ML": ["TensorFlow", "OpenAI GPT", "Gemini API", "NLP", "Prompt Engineering", "CNN", "YOLO", "Transfer Learning", "Computer Vision", "OpenRouter"],
+  Tools: ["Git", "GitHub", "Postman", "VS Code", "Vercel", "Docker", "Netlify", "Claude"],
+  "Concepts & Creative": ["OOP", "SDLC", "MVC", "Agile", "Component-Based Architecture", "Code Reviews", "Video Editing", "Content Creation", "Photography"],
 }
 
 export const experience = [
   {
-    role: "Trainee Software Engineer â€“ AI Department",
+    role: "Trainee Software Engineer – AI Department",
     company: "Metaglobe Technologies Pvt. Ltd.",
     location: "Hitech City, Hyderabad",
-    period: "Apr 2026 â€“ Present",
+    period: "Apr 2026 – Present",
     points: [
-      "Building production-grade admin panel using React, TypeScript, Vite, and React Bootstrap",
-      "Developed full CRUD modules with multilingual support (English, Hindi, Telugu)",
-      "Built JWT authentication flow with Axios interceptors and protected routing",
-      "Resolved critical Axios mock-adapter conflict blocking live API calls",
+      "Architected a production-grade devotional-services admin panel (React, TypeScript, Vite, React Bootstrap) — 10+ CRUD modules with full multilingual support (English, Hindi, Telugu)",
+      "Independently built a standalone multi-step Pandit onboarding platform (pandit.ekatva.online) from scratch, with multipart form-data submissions and image uploads",
+      "Led migration of all API integrations to a secured production domain (api.ekatva.online), diagnosing and resolving CORS/redirect issues with backend engineering",
+      "Built complete JWT auth (custom hooks, Axios client, role-based protected routing) and a reusable global SCSS component library across 10+ modules",
     ],
   },
   {
-    role: "Intern Trainer â€“ Problem Solving and OOP",
+    role: "Intern Trainer – Problem Solving and OOP",
     company: "Technical Hub",
     location: "Hyderabad",
     period: "2025",

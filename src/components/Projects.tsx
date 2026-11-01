@@ -23,7 +23,7 @@ const Projects = () => (
     <div className="project-list">
       {projects.map((project, index) => {
         const details = meta[index]
-        return <motion.article key={project.title} className={`project-case project-case--${details.kind}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65 }}>
+        return <motion.article key={project.title} className={`project-case project-case--${details.kind}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65 }} whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 20 } }}>
           <div className="case-topline"><span>{details.number} — {details.label}</span><span>2025 / 2026</span></div>
           <Preview kind={details.kind} />
           <div className="case-details"><div><h3>{project.title}</h3><p>{details.outcome}</p></div><div className="case-side"><div className="tech-list">{project.tech.slice(0, 4).map(item => <span key={item}>{item}</span>)}</div><div className="case-links">{project.live !== '#' && <a href={project.live} target="_blank" rel="noopener noreferrer">View product <ArrowUpRight size={16} /></a>}<a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`}><Github size={17} /></a></div></div></div>
