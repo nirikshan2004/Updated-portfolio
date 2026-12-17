@@ -122,3 +122,10 @@
 @media (prefers-reduced-motion: reduce) {
   .wave-btn__surf { animation: none; }
 }
+
+/* 3D: a solid bottom edge makes the pill look raised; it presses down on click. */
+.wave-btn{box-shadow:0 4px 0 #93c5fd,0 12px 30px rgba(37,99,235,.18)}
+.wave-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #93c5fd,0 18px 42px rgba(37,99,235,.28)}
+.wave-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #93c5fd,0 6px 16px rgba(37,99,235,.2)}
+.wave-btn:disabled:hover{transform:none}
+@media (prefers-reduced-motion: reduce){.wave-btn:hover,.wave-btn:active{transform:none}}

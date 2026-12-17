@@ -30,7 +30,7 @@ const inputStyle: React.CSSProperties = {
 
 const contactItems = [
   { icon: Mail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-  { icon: MapPin, label: 'Location', value: personalInfo.location, href: '#' },
+  { icon: MapPin, label: 'Location', value: personalInfo.location, href: 'https://www.google.com/maps/search/?api=1&query=Hyderabad%2C+Telangana' },
 ]
 
 const socialItems = [
@@ -89,7 +89,7 @@ const InfoCard = ({
         {label}
       </p>
       <p
-        className="text-sm font-medium truncate transition-colors duration-200 group-hover:text-purple-300"
+        className="text-sm font-medium truncate transition-colors duration-200 group-hover:text-blue-700"
         style={{ color: '#0f172a' }}
       >
         {value}
@@ -150,10 +150,10 @@ const Contact = () => {
             Let's talk
           </p>
           <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 700, color: '#0f172a', letterSpacing: '-0.02em' }}>
-            Get In Touch
+            Get in Touch
           </h2>
           <p className="mt-4 text-base max-w-sm mx-auto" style={{ color: '#64748b' }}>
-            Open to SDE-1 and Full Stack opportunities. Let's build something great.
+            Open to SDE-1 and full-stack roles. Let's build something great together.
           </p>
         </motion.div>
 
@@ -249,13 +249,14 @@ const Contact = () => {
             fullWidth
             disabled={status === 'sending'}
             label={status === 'sending' ? 'Sending…' : 'Send Message'}
+            reflect={false}
           />
 
           <div role="status" aria-live="polite">
             {status === 'success' && (
               <p className="flex items-center gap-2 mt-4 text-sm font-medium" style={{ color: '#16a34a' }}>
                 <CheckCircle2 size={16} />
-                Thanks! Your message has been sent — I'll get back to you soon.
+                Thanks! Your message was sent. I'll get back to you soon.
               </p>
             )}
             {status === 'error' && (
@@ -277,7 +278,7 @@ const Contact = () => {
         >
           <div style={{ height: '1px', width: '100%', maxWidth: '680px', margin: '0 auto 3.25rem', background: 'linear-gradient(90deg, transparent, rgba(37,99,235,.28), transparent)' }} />
           <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            Designed & Built by{' '}
+            Designed and built by{' '}
             <span style={{ color: 'var(--violet-soft)' }}>Nirikshan Shesam</span>{' '}
             · 2026
           </p>

@@ -21,7 +21,7 @@ const categoryIcons: Record<string, ElementType> = {
 
 const Skills = () => (
   <section id="skills" className="capabilities-section">
-    <SectionHeading index="03" label="CAPABILITIES" title="A full-stack mindset" accent="with an AI edge." description="I work across the product surface and the systems behind it—choosing the right tool for the problem at hand." align="center" />
+    <SectionHeading index="03" label="CAPABILITIES" title="A full-stack mindset" accent="with an AI edge." description="I work across the product surface and the systems behind it, choosing the right tool for the problem at hand." align="center" />
     <div className="capability-grid">{capabilities.map((item, index) => { const Icon = item.icon; return <motion.article key={item.title} className="capability-card" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .5, delay: index * .1 }} whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 20 } }}><div className="capability-top"><span>{item.number}</span><Icon size={21} /></div><h3>{item.title}</h3><p>{item.copy}</p><footer>{item.tools}</footer></motion.article> })}</div>
 
     <div className="tech-stack">

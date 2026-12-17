@@ -7,6 +7,7 @@ import Contact from './components/Contact'
 import Navbar from './components/Navbar'
 import ProofStrip from './components/ProofStrip'
 
+// Sections appear in the same order as the menu: Work, Experience, Capabilities, About, Contact.
 function App() {
   return (
     <div className="site-shell">
@@ -14,10 +15,10 @@ function App() {
       <main>
         <Hero />
         <ProofStrip />
-        <About />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
+        <About />
         <Contact />
       </main>
     </div>

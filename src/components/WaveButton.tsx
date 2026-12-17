@@ -43,7 +43,7 @@ const WaveButton = ({
       <span className="wave-btn__label">{label}</span>
 
       {/* layered background surf */}
-      <svg className="wave-btn__surf" viewBox="0 0 2400 800" xmlns="http://www.w3.org/2000/svg">
+      <svg className="wave-btn__surf" viewBox="0 0 2400 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id={gradId} x1="50%" y1="0%" x2="50%" y2="100%">
             <stop offset="0%" stopColor="hsl(199, 92%, 80%)" />
@@ -63,7 +63,7 @@ const WaveButton = ({
       </svg>
 
       {/* front crest */}
-      <svg className="wave-btn__crest" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+      <svg className="wave-btn__crest" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path
           fillOpacity="1"
           d="M0,288L9.2,250.7C18.5,213,37,139,55,133.3C73.8,128,92,192,111,224C129.2,256,148,256,166,256C184.6,256,203,256,222,250.7C240,245,258,235,277,213.3C295.4,192,314,160,332,170.7C350.8,181,369,235,388,229.3C406.2,224,425,160,443,122.7C461.5,85,480,75,498,74.7C516.9,75,535,85,554,101.3C572.3,117,591,139,609,170.7C627.7,203,646,245,665,256C683.1,267,702,245,720,245.3C738.5,245,757,267,775,266.7C793.8,267,812,245,831,234.7C849.2,224,868,224,886,218.7C904.6,213,923,203,942,170.7C960,139,978,85,997,53.3C1015.4,21,1034,11,1052,48C1070.8,85,1089,171,1108,197.3C1126.2,224,1145,192,1163,197.3C1181.5,203,1200,245,1218,224C1236.9,203,1255,117,1274,106.7C1292.3,96,1311,160,1329,170.7C1347.7,181,1366,139,1385,128C1403.1,117,1422,139,1431,149.3L1440,160L1440,320L0,320Z"

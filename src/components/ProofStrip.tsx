@@ -4,7 +4,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
 const proof = [
   { value: '600+', label: 'DSA problems solved' },
   { value: '03', label: 'Shipped projects' },
-  { value: '04', label: 'AI / ML systems built' },
+  { value: '04', label: 'AI/ML systems built' },
   { value: '30+', label: 'Students mentored' },
 ]
 
