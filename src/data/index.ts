@@ -15,7 +15,7 @@ export const projects = [
     title: "FitAI",
     description: "AI-powered fitness and nutrition app with a Gemini API meal planner, Supabase authentication, and an interactive dashboard.",
     tech: ["React", "TypeScript", "Supabase", "Gemini API", "Tailwind"],
-    live: "https://nanis-fitai-react.vercel.app/login",
+    live: "https://fitai-react-rho.vercel.app",
     github: "https://github.com/nirikshan2004",
     featured: true,
   },
