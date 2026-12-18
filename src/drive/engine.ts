@@ -29,7 +29,7 @@ export function startDrive(): () => void {
   let L = 0, W = 46, startY = 0, finishY = 0, finishLen = 0
   let samples: number[][] = [], pits: Pit[] = [], stops: Stop[] = []
   let flag: HTMLElement | null = null, conf: HTMLElement | null = null
-  let carY = 0, lastY = 0, fast = 0, finished = false, raf = 0
+  let carY = 0, lastY = 0, fast = 0, finished = false, raf = 0, dir = 0, turn = 0
 
   const pageRect = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height } }
   const lenAtY = (y: number) => { let lo = 0, hi = samples.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (samples[m][2] < y) lo = m + 1; else hi = m } return samples[lo][0] }
@@ -120,11 +120,11 @@ export function startDrive(): () => void {
     if (!samples.length) return
     const s = lenAtY(carY), p = path.getPointAtLength(s), q = path.getPointAtLength(Math.min(L, s + 2)), ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI
     const k = innerWidth <= 860 ? 0.62 : 1, night = html.classList.contains('night')
-    car.style.transform = `translate(${p.x}px,${p.y}px) rotate(${ang + 90}deg) scale(${k})`
+    car.style.transform = `translate(${p.x}px,${p.y}px) rotate(${ang + 90 + turn}deg) scale(${k})`
     trail.setAttribute('stroke-dasharray', `${s} ${L}`)
     const ry = night ? 110 : 46
     beam.setAttribute('rx', String((night ? 30 : 22) * k)); beam.setAttribute('ry', String(ry * k))
-    beam.setAttribute('transform', `translate(${p.x},${p.y}) rotate(${ang - 90}) translate(0,${(26 + ry) * k})`)
+    beam.setAttribute('transform', `translate(${p.x},${p.y}) rotate(${ang - 90 + turn}) translate(0,${(26 + ry) * k})`)
     tip.style.left = (p.x + 26 * k) + 'px'; tip.style.top = (p.y - 22) + 'px'
     stops.forEach(st => st.el.classList.toggle('passed', carY >= st.y - 5))
     pits.forEach(pt => pt.ring.classList.toggle('live', Math.abs(carY - pt.y) < 4))
@@ -157,6 +157,9 @@ export function startDrive(): () => void {
   function tick() {
     if (!reduce) {
       const t = target(), dy = t - carY; carY += dy * 0.12; if (Math.abs(dy) < 0.3) carY = t
+      // U-turn: face the way the car is driving (down = 0deg, up = 180deg)
+      if (dy < -6) dir = 180; else if (dy > 6) dir = 0
+      const dt = dir - turn; turn = Math.abs(dt) < 0.5 ? dir : turn + dt * 0.14
       const v = Math.abs(scrollY - lastY); lastY = scrollY; fast = v > 28 ? 12 : Math.max(0, fast - 1); car.classList.toggle('fast', fast > 0)
     }
     draw(); compile(); raf = requestAnimationFrame(tick)
